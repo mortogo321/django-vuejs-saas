@@ -1,24 +1,45 @@
 version: 2
 updates:
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /server
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
-  - package-ecosystem: npm
+    groups:
+      uv:
+        patterns: ["*"]
+
+  - package-ecosystem: bun
     directory: /frontend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    groups:
+      bun:
+        patterns: ["*"]
+    ignore:
+      # vue-tsc does not start with TypeScript 7
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: docker
-    directory: /server
+    directories: [/server, /frontend]
     schedule:
       interval: weekly
-  - package-ecosystem: docker
-    directory: /frontend
+    groups:
+      docker:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: /
     schedule:
       interval: weekly
+    groups:
+      docker-compose:
+        patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

@@ -1,84 +1,46 @@
 [project]
-name = "django-vuejs-saas-backend"
-version = "0.2.0"
-description = "Django multi-tenant SaaS starter — backend"
-requires-python = ">=3.13"
+name = "django-vuejs-saas-server"
+version = "0.3.0"
+description = "Django REST backend of a SaaS starter"
+license = "MIT"
+requires-python = "==3.15.*"
+dependencies = [
+  "django[argon2]>=6.1.4",
+  "djangorestframework>=3.18.3",
+  "drf-spectacular[sidecar]>=0.30.0",
+  "gunicorn>=27.0.1",
+  "psycopg[binary]>=3.3.11",
+  "python-dotenv>=1.2.4",
+  "redis>=8.2.1",
+  "whitenoise>=6.12.0",
+]
 
-# ----------------------------------------------------------------------------
-# Ruff — single tool for lint + format + import sort.
-#   Run:
-#     ruff check .            # report
-#     ruff check --fix .      # auto-fix
-#     ruff format .           # format (replaces black)
-# ----------------------------------------------------------------------------
+[dependency-groups]
+dev = [
+  "pytest>=9.2.0",
+  "pytest-django>=4.14.0",
+  "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false
+
 [tool.ruff]
 line-length = 100
-target-version = "py313"
-extend-exclude = [
-    "migrations",
-    "staticfiles",
-    "build",
-    "dist",
-    ".venv",
-]
+# Django writes these files
+extend-exclude = ["migrations"]
 
 [tool.ruff.lint]
-# Curated rule set — practical, not pedantic.
-select = [
-    "E",     # pycodestyle errors
-    "W",     # pycodestyle warnings
-    "F",     # pyflakes
-    "I",     # isort
-    "B",     # flake8-bugbear
-    "C4",    # flake8-comprehensions
-    "DJ",    # flake8-django
-    "UP",    # pyupgrade
-    "SIM",   # flake8-simplify
-    "RUF",   # ruff-specific
-    "PL",    # pylint subset
-    "S",     # flake8-bandit (security)
-]
-ignore = [
-    "E501",   # line length is enforced by the formatter, not the linter
-    "PLR2004", # magic numbers — too noisy on Django code
-    "PLR0913", # too many arguments — Django views legitimately have many
-    "PLC0415", # import-outside-toplevel — lazy imports avoid Django circulars / optional deps
-    "S101",   # assert is fine in pytest
-    "S105",   # hardcoded password strings — false positives in dev defaults
-    "S106",   # hardcoded password func args — same reason
-    "B008",   # do not perform function call in argument defaults — Django/DRF idiom
-    "RUF012", # mutable class attrs — Django Meta classes are intentional
-]
+select = ["E", "W", "F", "I", "B", "C4", "DJ", "UP", "SIM", "RUF", "PL", "S"]
+# Django uses lists as class attributes everywhere
+ignore = ["RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests.py"        = ["S", "PLR2004", "PLR0915"]
-"**/test_*.py"       = ["S", "PLR2004", "PLR0915"]
-"conftest.py"        = ["S"]
-"**/migrations/*.py" = ["E", "F", "I", "N", "RUF"]
-"core/settings.py"   = ["S105", "S106", "PLR0915"]
+"tests.py" = ["S101", "S105", "S106", "S603", "PLR2004"]
+"smoke.py" = ["S101", "S310", "S603", "S607"]
 
-[tool.ruff.lint.isort]
-known-first-party = [
-    "base",
-    "core",
-    "user",
-]
-combine-as-imports = true
-force-sort-within-sections = true
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
-line-ending = "lf"
-docstring-code-format = true
-
-# ----------------------------------------------------------------------------
-# Pytest
-# ----------------------------------------------------------------------------
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "core.settings"
-python_files = ["tests.py", "test_*.py", "*_tests.py"]
-addopts = "--reuse-db -ra"
-filterwarnings = [
-    "ignore::DeprecationWarning",
-]
+python_files = ["tests.py"]
+# Only the image collects the static files
+filterwarnings = ["ignore:No directory at"]

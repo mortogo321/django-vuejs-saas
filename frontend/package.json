@@ -1,28 +1,28 @@
 {
   "name": "django-vuejs-saas-frontend",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
+    "lint": "biome ci .",
+    "fix": "biome check --write .",
     "typecheck": "vue-tsc --noEmit",
-    "check": "biome check .",
-    "check:fix": "biome check --write .",
-    "ci:check": "biome ci ."
+    "test": "vitest run"
   },
   "dependencies": {
-    "vue": "3.5.43"
+    "vue": "3.5.48"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14",
-    "@vitejs/plugin-vue": "6.0.9",
-    "typescript": "~5.9.3",
-    "vite": "8.3.1",
-    "vitest": "5.0.2",
-    "vue-tsc": "3.3.11"
+    "@biomejs/biome": "2.6.11",
+    "@vitejs/plugin-vue": "6.1.2",
+    "@vue/test-utils": "2.6.0",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.4.3"
   }
 }

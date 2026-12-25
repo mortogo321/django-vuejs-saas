@@ -1,18 +1,12 @@
 import vue from "@vitejs/plugin-vue";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
   server: {
-    port: 5173,
-    proxy: {
-      "/api": {
-        target: "http://backend:8000",
-        changeOrigin: true,
-      },
-    },
+    // The same paths that nginx.conf passes on to Django. Without the short form, which changes
+    // the host: Django compares it with the Origin header of a form.
+    proxy: { "^/(api|admin|static)(/|$)": { target: "http://127.0.0.1:8000" } },
   },
-  preview: { port: 4173 },
-  build: { chunkSizeWarningLimit: 600 },
+  test: { environment: "happy-dom" },
 });
