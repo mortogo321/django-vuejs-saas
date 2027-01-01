@@ -181,6 +181,8 @@ frontend/
 The tests use a real PostgreSQL and Redis, with a database and keys of their own. CI also builds the
 images, starts them, and uses the site like two people who share a team.
 
+TypeScript stays on version 6, because `vue-tsc` does not start with version 7.
+
 ## Upgrading from version 0.2
 
 - **The database must be empty.** The users are in another table, and PostgreSQL 19 does not start
